@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting situs — Condo Games</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0b0d}
+#page{position:relative;background:#0a0b0d;color:#d9dbe0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden;padding-bottom:44px;min-height:100vh}
+#page::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(520px 280px at 22% -40px,rgba(90,120,124,.2),transparent 72%),
+  radial-gradient(480px 260px at 84% 20px,rgba(122,112,160,.18),transparent 72%)}
+img{-webkit-user-drag:none;user-select:none}
+.sg{font-family:'Space Grotesk',sans-serif}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.18);cursor:pointer;font-family:inherit;font-weight:600;border-radius:99px;white-space:nowrap;text-decoration:none;font-size:12.5px;
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.3);
+  color:#e4e6ea;transition:background .2s,border-color .2s,transform .12s}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 58%);pointer-events:none}
+.btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.btn:active{transform:scale(.96);background:rgba(255,255,255,.2)}
+.btn-primary{padding:9px 17px;background:rgba(150,140,190,.22);border-color:rgba(190,180,225,.36);color:#f0eef6;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 6px 18px rgba(0,0,0,.3)}
+.btn-primary:hover{background:rgba(165,155,205,.32);border-color:rgba(205,196,235,.46)}
+.btn-ghost{padding:8px 14px;background:rgba(255,255,255,.06);color:#d5d8dd}
+.btn-sm{font-size:11.5px;padding:7px 13px}
+.btn-block{width:100%;padding:12px 16px;font-size:12.5px}
+.delBtn{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#d8b0b0;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:600;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:.18s}
+.delBtn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.upBtn{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#d5d8dd;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:.18s}
+.upBtn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.28)}
+
+#gate{position:relative;z-index:3;display:grid;place-items:center;min-height:100vh;padding:40px 18px;background:radial-gradient(620px 360px at 50% 20%,rgba(122,112,160,.18),transparent 72%),#08090b}
+#gate.hide{display:none}
+.gbox{width:min(380px,100%);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:26px;backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 24px 50px -26px rgba(0,0,0,.8)}
+.gbox.shake{animation:shake .5s}
+.glogo{width:54px;height:54px;margin:0 auto 16px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.glogo i{color:#e2dfec;font-size:20px}
+.gbox h1{font-weight:700;font-size:18px;text-align:center;letter-spacing:-.02em;color:#dfe1e6}
+.gbox .gsub{text-align:center;font-size:11.5px;color:#74797f;margin:6px 0 20px}
+.inWrap{position:relative}
+.inWrap>i{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:11.5px;color:#666b72}
+.inWrap input{padding-left:34px;height:42px;border-radius:99px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#74797f;cursor:pointer;padding:8px;font-size:12px}
+.gErr{font-size:11px;color:#d3a8a8;margin-bottom:10px;display:none}
+.gErr.show{display:block}
+.gfoot{margin-top:16px;text-align:center;font-size:10.5px;color:#74797f;line-height:1.7}
+.gfoot code{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:1px 7px;border-radius:99px;font-size:10px;color:#c6bfd8;font-family:ui-monospace,monospace}
+
+#console{display:none;position:relative;z-index:2;padding:18px;max-width:760px;margin:0 auto}
+#console.show{display:block}
+.cTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.26);overflow:hidden}
+.logo i{color:#e2dfec;font-size:17px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brandName{font-weight:700;font-size:14px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe1e6}
+.brandSub{font-size:10px;color:#74797f;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-top:1px}
+.saveState{font-size:10.5px;font-weight:600;color:#a9d4b5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:5px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.saveState i{font-size:5px}
+
+.cNav{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:12px}
+.cNav button{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);color:#a2a7af;cursor:pointer;font-family:inherit;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:.18s}
+.cNav button:hover{color:#e4e6ea;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
+.cNav button.active{background:rgba(160,150,200,.26);color:#f0eef6;border-color:rgba(200,192,230,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.34)}
+.cSec{display:none}
+.cSec.active{display:block}
+.cTitle{font-weight:700;font-size:17px;letter-spacing:-.02em;margin-bottom:3px;color:#e2e4e9}
+.cSub{font-size:11.5px;color:#74797f;margin-bottom:16px}
+
+.box{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:15px;margin-bottom:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.box h5{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:#a79ec4;font-weight:700;margin-bottom:12px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11px;color:#aeb2ba;font-weight:600;margin-bottom:5px}
+.field .hint{font-size:10.5px;color:#5b6067;margin-top:4px;line-height:1.5}
+input[type=text],input[type=url],input[type=number],input[type=password],textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 13px;color:#dfe1e6;font-family:inherit;font-size:12.5px;outline:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .18s,background .18s}
+input:focus,textarea:focus{border-color:rgba(200,192,230,.5);background:rgba(255,255,255,.09)}
+textarea{resize:vertical;min-height:58px;line-height:1.5;border-radius:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thumbRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumb{width:58px;height:58px;border-radius:14px;object-fit:cover;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.thumb.ph{display:grid;place-items:center;color:#5b6067}
+.switch{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#aeb2ba;font-weight:600;cursor:pointer}
+.switch input{accent-color:#8a80a8;width:15px;height:15px}
+.srvBox{border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px;margin-bottom:12px;background:rgba(255,255,255,.025)}
+.srvHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:11.5px;font-weight:700;color:#c6bfd8}
+.memRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.025)}
+.memRow .mn{font-size:12px;font-weight:600}
+.memRow .mu{font-size:10.5px;color:#74797f}
+.empty{font-size:11.5px;color:#74797f;padding:14px;text-align:center;border:1px dashed rgba(255,255,255,.14);border-radius:14px}
+
+.pvWrap{border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:#0a0b0d}
+.pvBar{display:flex;align-items:center;gap:7px;padding:8px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.09);font-size:10.5px;color:#74797f;font-weight:600}
+.pvBar i{font-size:5px;color:#96c2a3}
+.pvBody{padding:12px}
+.pvHero{position:relative;height:128px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#171522,#101820 55%,#0e1013);background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+.pvShade{position:absolute;inset:0;background:linear-gradient(rgba(6,7,9,.2),rgba(6,7,9,.93))}
+.pvHero h4{position:relative;font-size:13px;font-weight:700;color:#e2e4e9}
+.pvHero p{position:relative;font-size:10px;color:#a9aeb8;margin-top:2px}
+.pvCard{display:flex;gap:9px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);margin-top:8px}
+.pvCard img{width:44px;height:34px;border-radius:9px;object-fit:cover;background:#1b1d23;flex:none}
+.pvCard .t{font-size:11px;font-weight:600}
+.pvCard .m{font-size:9.5px;color:#74797f;margin-top:1px}
+.toast{position:fixed;top:20px;right:18px;z-index:99;background:rgba(30,32,38,.85);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.2);color:#e4e6ea;font-size:11px;font-weight:600;padding:9px 14px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">Halaman setting admin untuk situs Condo Games</h2>
+
+<div id="page">
+  <section id="gate">
+    <div class="gbox" id="gbox">
+      <div class="glogo"><i class="fa-solid fa-sliders"></i></div>
+      <h1 class="sg">Halaman setting</h1>
+      <div class="gsub">Masuk sebagai admin untuk mengubah situs</div>
+      <div class="gErr" id="gErr"></div>
+      <div class="field"><label>Username admin</label>
+        <div class="inWrap"><i class="fa-solid fa-user-shield"></i><input type="text" id="gUser" placeholder="admin" autocomplete="username"></div>
+      </div>
+      <div class="field"><label>Password</label>
+        <div class="inWrap"><i class="fa-solid fa-key"></i><input type="password" id="gPass" placeholder="••••••••" autocomplete="current-password">
+          <button class="eye" id="gEye" type="button" aria-label="Lihat password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="gSubmit"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+      <div class="gfoot">Kredensial default <code>admin</code> / <code>admin123</code><br>Bagi ganti di tab Keamanan.</div>
+    </div>
+  </section>
+
+  <section id="console">
+    <div class="cTop">
+      <div class="brand">
+        <div class="logo" id="logoBox"><i class="fa-solid fa-sliders"></i></div>
+        <div style="min-width:0"><div class="brandName sg">Setting situs</div><div class="brandSub" id="cSub">Condo Games</div></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="saveState" id="saveState"><i class="fa-solid fa-circle"></i> Tersimpan</span>
+        <button class="btn btn-ghost btn-sm" id="cOut"><i class="fa-solid fa-power-off"></i></button>
+      </div>
+    </div>
+
+    <div class="cNav">
+      <button class="active" data-sec="identity"><i class="fa-solid fa-pen-nib"></i> Identitas</button>
+      <button data-sec="banner"><i class="fa-solid fa-photo-film"></i> Banner</button>
+      <button data-sec="profile"><i class="fa-solid fa-user"></i> Profil</button>
+      <button data-sec="servers"><i class="fa-solid fa-server"></i> Server</button>
+      <button data-sec="members"><i class="fa-solid fa-users"></i> Member</button>
+      <button data-sec="preview"><i class="fa-solid fa-eye"></i> Pratinjau</button>
+      <button data-sec="security"><i class="fa-solid fa-shield-halved"></i> Keamanan</button>
+    </div>
+
+    <div class="cSec active" id="sec-identity">
+      <div class="cTitle sg">Identitas situs</div>
+      <div class="cSub">Nama, subjudul, dan logo yang tampil di header</div>
+      <div class="box">
+        <div class="field"><label>Nama situs</label><input type="text" data-f="siteName"></div>
+        <div class="field"><label>Subjudul</label><input type="text" data-f="tagline"></div>
+        <div class="field"><label>Logo</label>
+          <div class="thumbRow">
+            <div class="thumb ph" id="logoPrev"><i class="fa-solid fa-image"></i></div>
+            <label class="upBtn"><i class="fa-solid fa-upload"></i> Unggah<input type="file" accept="image/*" hidden data-up="logoUrl"></label>
+            <button class="delBtn" data-clear="logoUrl">Hapus</button>
+          </div>
+          <div class="hint">Disarankan gambar persegi, minimal 128×128 px.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cSec" id="sec-banner">
+      <div class="cTitle sg">Banner &amp; video</div>
+      <div class="cSub">Konten besar di bagian atas halaman utama</div>
+      <div class="box">
+        <div class="field"><label>URL video banner (mp4 / webm)</label><input type="url" data-f="heroVideo" placeholder="https://contoh.com/video.mp4">
+          <div class="hint">Video diputar otomatis, tanpa suara, dan berulang.</div>
+        </div>
+        <div class="field"><label>Foto poster banner</label>
+          <div class="thumbRow">
+            <div class="thumb ph" id="posterPrev"><i class="fa-solid fa-image"></i></div>
+            <label class="upBtn"><i class="fa-solid fa-upload"></i> Unggah<input type="file" accept="image/*" hidden data-up="heroPoster"></label>
+            <button class="delBtn" data-clear="heroPoster">Hapus</button>
+          </div>
+          <div class="hint">Tampil saat video belum dimuat atau gagal.</div>
+        </div>
+        <div class="field"><label>Judul banner</label><input type="text" data-f="heroTitle"></div>
+        <div class="field"><label>Deskripsi banner</label><textarea data-f="heroSub"></textarea></div>
+      </div>
+    </div>
+
+    <div class="cSec" id="sec-profile">
+      <div class="cTitle sg">Profil</div>
+      <div class="cSub">Akun yang ditampilkan di banner</div>
+      <div class="box">
+        <div class="field"><label>Foto profil</label>
+          <div class="thumbRow">
+            <div class="thumb ph" id="profPrev" style="border-radius:99px"><i class="fa-solid fa-user"></i></div>
+            <label class="upBtn"><i class="fa-solid fa-upload"></i> Unggah<input type="file" accept="image/*" hidden data-up="profileImg"></label>
+            <button class="delBtn" data-clear="profileImg">Hapus</button>
+          </div>
+        </div>
+        <div class="field"><label>Username</label><input type="text" data-f="username"></div>
+        <div class="field"><label>Link tombol Profil</label><input type="url" data-f="profileLink"></div>
+        <div class="field"><label>Link Discord</label><input type="url" data-f="discord"></div>
+      </div>
+    </div>
+
+    <div class="cSec" id="sec-servers">
+      <div class="cTitle sg">Server &amp; link game</div>
+      <div class="cSub">Daftar server yang tampil di situs publik</div>
+      <div id="srvList"></div>
+      <button class="upBtn" id="addSrv"><i class="fa-solid fa-plus"></i> Tambah server</button>
+    </div>
+
+    <div class="cSec" id="sec-members">
+      <div class="cTitle sg">Member</div>
+      <div class="cSub">Akun member yang mendaftar</div>
+      <div id="memList"></div>
+    </div>
+
+    <div class="cSec" id="sec-preview">
+      <div class="cTitle sg">Pratinjau</div>
+      <div class="cSub">Tampilan ringkas seperti di situs publik</div>
+      <div class="pvWrap">
+        <div class="pvBar"><i class="fa-solid fa-circle"></i> pratinjau langsung</div>
+        <div class="pvBody" id="pvBody"></div>
+      </div>
+    </div>
+
+    <div class="cSec" id="sec-security">
+      <div class="cTitle sg">Keamanan</div>
+      <div class="cSub">Kredensial admin dan pencadangan data</div>
+      <div class="box">
+        <div class="row2">
+          <div class="field"><label>Username admin</label><input type="text" data-f="adminUser"></div>
+          <div class="field"><label>Password admin</label><input type="text" data-f="adminPass"></div>
+        </div>
+        <div class="hint">Tersimpan di perangkat ini. Ganti sebelum dipakai publik.</div>
+      </div>
+      <div class="box">
+        <h5>Cadangan data</h5>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="upBtn" id="exportBtn"><i class="fa-solid fa-download"></i> Ekspor JSON</button>
+          <label class="upBtn"><i class="fa-solid fa-upload"></i> Impor JSON<input type="file" accept="application/json" hidden id="importFile"></label>
+          <button class="delBtn" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset ke default</button>
+        </div>
+        <textarea id="jsonBox" style="margin-top:10px;min-height:80px;font-family:ui-monospace,monospace;font-size:10.5px" placeholder="Hasil ekspor akan muncul di sini"></textarea>
+      </div>
+    </div>
+
+    <footer style="text-align:center;font-size:10.5px;color:#54595f;margin-top:22px"><i class="fa-solid fa-cube" style="color:#8a80a8"></i> Halaman setting — <span id="footName">Condo Games</span></footer>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  const KEY = 'condogames_web_v4';
+  const SESS = 'condogames_admin_v4';
+  const DEFAULT = {
+    siteName:'Condo Games', tagline:'Private Servers', logoUrl:'',
+    heroTitle:'Condo Games Private', heroSub:'Choose your favorite private server and join now',
+    heroVideo:'https://videoturl.com/videos/1797743907760-3d39935a-3f89-4f30-880e-9d781d7edadc.mp4',
+    heroPoster:'',
+    profileImg:'https://cdn.phototourl.com/member/2026-10-31-4ff557e8-c445-4ec2-b5ae-1c4927e0b1de.png',
+    username:'@condogames', profileLink:'https://discord.gg/mW5ZazjpxA', discord:'https://discord.gg/mW5ZazjpxA',
+    adminUser:'admin', adminPass:'admin123', members:[],
+    servers:[
+      {id:1,label:'SERVER 01',name:'Condo Server 01',photo:'https://cdn.phototourl.com/member/2026-10-11-50140f55-0430-4102-b921-d3805e97a5ad.jpg',players:11,max:20,ping:32,online:true,link:'',
+       avatars:['https://cdn.phototourl.com/member/2026-10-31-0bdc3993-fed4-4b7d-90df-e548dce957ff.png','https://cdn.phototourl.com/member/2026-10-31-2f5f9a88-032e-437e-89c4-98068b405d73.png','https://cdn.phototourl.com/member/2026-10-31-c119faa1-2631-4aae-929e-810a882e94fc.png']},
+      {id:2,label:'SERVER 02',name:'Condo Server 02',photo:'https://cdn.phototourl.com/member/2026-10-11-39c4e380-38e4-4726-8953-3aa4ed26a0b0.jpg',players:14,max:20,ping:31,online:true,link:'',
+       avatars:['https://cdn.phototourl.com/member/2026-10-31-30db2277-4c8e-4ea9-90d4-b4fd42d01019.png','https://cdn.phototourl.com/member/2026-10-31-eadf8d9f-bab6-407a-8f3d-d8e78007c06d.png','https://cdn.phototourl.com/member/2026-10-31-0bdc3993-fed4-4b7d-90df-e548dce957ff.png']}
+    ]
+  };
+
+  let state = load();
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return structuredClone(DEFAULT);
+      const p = JSON.parse(raw);
+      return Object.assign(structuredClone(DEFAULT), p, {
+        servers: Array.isArray(p.servers) && p.servers.length ? p.servers : structuredClone(DEFAULT.servers),
+        members: Array.isArray(p.members) ? p.members : []
+      });
+    }catch(e){ return structuredClone(DEFAULT); }
+  }
+  let saveT;
+  function save(){
+    clearTimeout(saveT);
+    saveT = setTimeout(()=>{
+      try{ localStorage.setItem(KEY, JSON.stringify(state)); flashSaved(); }
+      catch(e){ toast('Penyimpanan penuh — hapus sebagian gambar'); }
+    }, 200);
+  }
+  function flashSaved(){
+    const s = $('#saveState');
+    s.style.color = '#dcc18a'; s.style.borderColor = 'rgba(220,193,138,.34)';
+    s.innerHTML = '<i class="fa-solid fa-circle"></i> Menyimpan…';
+    setTimeout(()=>{
+      s.style.color = ''; s.style.borderColor = '';
+      s.innerHTML = '<i class="fa-solid fa-circle"></i> Tersimpan';
+    }, 500);
+  }
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1900);
+  }
+
+  function authed(){ try{ return sessionStorage.getItem(SESS) === '1'; }catch(e){ return false; } }
+  function gate(ok){
+    if(ok){ sessionStorage.setItem(SESS,'1'); $('#gate').classList.add('hide'); $('#console').classList.add('show'); renderAll(); }
+    else { sessionStorage.removeItem(SESS); $('#gate').classList.remove('hide'); $('#console').classList.remove('show'); }
+  }
+  $('#gEye').onclick = () => {
+    const p = $('#gPass'), show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    $('#gEye').innerHTML = '<i class="fa-regular fa-'+(show?'eye-slash':'eye')+'"></i>';
+  };
+  function tryLogin(){
+    if($('#gUser').value.trim() === state.adminUser && $('#gPass').value === state.adminPass){
+      $('#gErr').classList.remove('show'); gate(true); toast('Masuk sebagai admin');
+    } else {
+      const e = $('#gErr'); e.textContent = 'Username atau password salah.'; e.classList.add('show');
+      $('#gbox').classList.remove('shake'); void $('#gbox').offsetWidth; $('#gbox').classList.add('shake');
+    }
+  }
+  $('#gSubmit').onclick = tryLogin;
+  $('#gUser').addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+  $('#gPass').addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+  $('#cOut').onclick = () => { gate(false); $('#gPass').value = ''; };
+
+  function fill(){
+    document.querySelectorAll('[data-f]').forEach(el => {
+      const v = state[el.dataset.f];
+      el.value = el.type === 'checkbox' ? !!v : (v == null ? '' : v);
+    });
+    $('#cSub').textContent = state.siteName;
+    $('#footName').textContent = state.siteName;
+    $('#logoBox').innerHTML = state.logoUrl ? '<img alt="" src="'+esc(state.logoUrl)+'">' : '<i class="fa-solid fa-sliders"></i>';
+    setPrev('#logoPrev', state.logoUrl, false);
+    setPrev('#posterPrev', state.heroPoster, false);
+    setPrev('#profPrev', state.profileImg, true);
+  }
+  function setPrev(sel, url, round){
+    const el = $(sel);
+    el.innerHTML = url ? '<img src="'+esc(url)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:'+(round?'99px':'14px')+'">' : '<i class="fa-solid fa-'+(round?'user':'image')+'"></i>';
+  }
+
+  document.querySelectorAll('[data-f]').forEach(el => {
+    const h = () => {
+      state[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+      save(); fill(); renderServers(); renderPreview();
+    };
+    el.addEventListener('input', h);
+  });
+  document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => {
+    state[b.dataset.clear] = ''; save(); fill(); renderPreview();
+  });
+  document.querySelectorAll('input[data-up]').forEach(inp => inp.onchange = async e => {
+    const f = e.target.files[0]; if(!f) return;
+    state[inp.dataset.up] = await shrink(f);
+    save(); fill(); renderPreview(); toast('Gambar diperbarui');
+  });
+
+  function shrink(file){
+    return new Promise(res => {
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const max = 900, sc = Math.min(1, max/Math.max(im.width, im.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(im.width*sc); c.height = Math.round(im.height*sc);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', .82));
+        };
+        im.onerror = () => res(r.result);
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function renderServers(){
+    $('#srvList').innerHTML = state.servers.map((s,i) =>
+      '<div class="srvBox">'+
+        '<div class="srvHead"><span>Server '+(i+1)+'</span><button class="delBtn" data-del="'+s.id+'">Hapus</button></div>'+
+        '<div class="field"><label>Foto server</label><div class="thumbRow">'+
+          (s.photo ? '<div class="thumb"><img src="'+esc(s.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>' : '<div class="thumb ph"><i class="fa-solid fa-image"></i></div>')+
+          '<label class="upBtn"><i class="fa-solid fa-upload"></i> Unggah<input type="file" accept="image/*" hidden data-sup="'+s.id+'"></label>'+
+        '</div></div>'+
+        '<div class="row2">'+
+          '<div class="field"><label>Label</label><input type="text" data-sf="label" data-id="'+s.id+'" value="'+esc(s.label)+'"></div>'+
+          '<div class="field"><label>Nama server</label><input type="text" data-sf="name" data-id="'+s.id+'" value="'+esc(s.name)+'"></div>'+
+        '</div>'+
+        '<div class="row2">'+
+          '<div class="field"><label>Player</label><input type="number" min="0" data-sf="players" data-id="'+s.id+'" value="'+esc(s.players)+'"></div>'+
+          '<div class="field"><label>Maks player</label><input type="number" min="1" data-sf="max" data-id="'+s.id+'" value="'+esc(s.max)+'"></div>'+
+        '</div>'+
+        '<div class="field"><label>Ping (ms)</label><input type="number" min="0" data-sf="ping" data-id="'+s.id+'" value="'+esc(s.ping)+'"></div>'+
+        '<div class="field"><label>Link game</label><input type="url" data-sf="link" data-id="'+s.id+'" value="'+esc(s.link)+'" placeholder="https://...">'+
+          '<div class="hint">Tombol Join Server membuka tautan ini di tab baru.</div></div>'+
+        '<label class="switch"><input type="checkbox" data-sf="online" data-id="'+s.id+'" '+(s.online?'checked':'')+'> Tampilkan status online</label>'+
+        '<div class="field" style="margin-top:10px"><label>Avatar player</label><div class="thumbRow">'+
+          (s.avatars||[]).map((a,j)=>'<img class="thumb" style="width:32px;height:32px;border-radius:99px" src="'+esc(a)+'" data-avdel="'+s.id+':'+j+'" title="Klik untuk hapus">').join('')+
+          '<label class="upBtn" style="padding:8px"><i class="fa-solid fa-plus"></i><input type="file" accept="image/*" hidden data-sup2="'+s.id+'"></label>'+
+        '</div></div>'+
+      '</div>'
+    ).join('');
+
+    $('#srvList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      state.servers = state.servers.filter(x => x.id !== +b.dataset.del);
+      save(); renderServers(); renderPreview(); toast('Server dihapus');
+    });
+    $('#srvList').querySelectorAll('[data-sf]').forEach(el => el.addEventListener('input', () => {
+      const s = state.servers.find(x => x.id === +el.dataset.id); if(!s) return;
+      s[el.dataset.sf] = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? Math.max(0, parseInt(el.value||'0',10)||0) : el.value);
+      save(); renderPreview();
+    }));
+    $('#srvList').querySelectorAll('[data-avdel]').forEach(im => im.onclick = () => {
+      const [id,j] = im.dataset.avdel.split(':').map(Number);
+      const s = state.servers.find(x => x.id === id); if(!s) return;
+      s.avatars.splice(j,1); save(); renderServers(); renderPreview();
+    });
+    $('#srvList').querySelectorAll('input[data-sup]').forEach(inp => inp.onchange = async e => {
+      const f = e.target.files[0]; if(!f) return;
+      const s = state.servers.find(x => x.id === +inp.dataset.sup); if(!s) return;
+      s.photo = await shrink(f); save(); renderServers(); renderPreview();
+    });
+    $('#srvList').querySelectorAll('input[data-sup2]').forEach(inp => inp.onchange = async e => {
+      const f = e.target.files[0]; if(!f) return;
+      const s = state.servers.find(x => x.id === +inp.dataset.sup2); if(!s) return;
+      s.avatars = s.avatars || []; if(s.avatars.length < 6) s.avatars.push(await shrink(f));
+      save(); renderServers(); renderPreview();
+    });
+  }
+  $('#addSrv').onclick = () => {
+    state.servers.push({id: Date.now(), label:'SERVER '+String(state.servers.length+1).padStart(2,'0'), name:'Server baru', photo:'', players:0, max:20, ping:30, online:true, link:'', avatars:[]});
+    save(); renderServers(); renderPreview(); toast('Server ditambahkan');
+  };
+
+  function renderMembers(){
+    $('#memList').innerHTML = state.members.length
+      ? state.members.map(m => '<div class="memRow"><div style="min-width:0"><div class="mn">'+esc(m.name||m.u)+'</div>'+
+          '<div class="mu">@'+esc(m.u)+' · '+((m.favs||[]).length)+' favorit</div></div>'+
+          '<button class="delBtn" data-mdel="'+esc(m.u)+'">Hapus</button></div>').join('')
+      : '<div class="empty">Belum ada member terdaftar.</div>';
+    $('#memList').querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => {
+      state.members = state.members.filter(m => m.u !== b.dataset.mdel);
+      save(); renderMembers(); toast('Member dihapus');
+    });
+  }
+
+  function renderPreview(){
+    $('#pvBody').innerHTML =
+      '<div class="pvHero" style="'+(state.heroPoster?'background-image:url(&quot;'+esc(state.heroPoster)+'&quot;)':'')+'">'+
+        '<div class="pvShade"></div>'+
+        '<h4 class="sg">'+esc(state.heroTitle)+'</h4><p>'+esc(state.heroSub)+'</p>'+
+      '</div>'+
+      state.servers.map(s => '<div class="pvCard">'+
+        (s.photo ? '<img src="'+esc(s.photo)+'" alt="">' : '<img alt="">')+
+        '<div><div class="t">'+esc(s.name)+'</div><div class="m">'+esc(s.players)+'/'+esc(s.max)+' player · '+esc(s.ping)+' ms · '+(s.online?'online':'offline')+'</div></div></div>').join('');
+  }
+
+  $('#exportBtn').onclick = () => {
+    const txt = JSON.stringify(state, null, 2);
+    $('#jsonBox').value = txt;
+    try{ navigator.clipboard.writeText(txt); toast('JSON disalin'); }catch(e){ toast('JSON siap di kotak teks'); }
+  };
+  $('#importFile').onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        state = Object.assign(structuredClone(DEFAULT), JSON.parse(r.result));
+        save(); renderAll(); toast('Data diimpor');
+      }catch(err){ toast('File JSON tidak valid'); }
+    };
+    r.readAsText(f);
+  };
+  $('#resetBtn').onclick = () => { state = structuredClone(DEFAULT); save(); renderAll(); toast('Direset ke default'); };
+
+  function renderAll(){ fill(); renderServers(); renderMembers(); renderPreview(); }
+
+  document.querySelectorAll('.cNav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.cNav button').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.cSec').forEach(s => s.classList.toggle('active', s.id === 'sec-' + b.dataset.sec));
+  });
+
+  gate(authed());
+  if(!authed()) setTimeout(()=>$('#gUser').focus(), 200);
+})();
+</script>
+</body>
+</html>
